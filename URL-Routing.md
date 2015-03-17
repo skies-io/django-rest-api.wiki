@@ -1,6 +1,6 @@
 ## Standard route
 
-For add a new API route, you must create a new class herited from `rest_api.API.API`:
+For add a new API route, you must create a new class inheriting from `rest_api.API.API`:
 ```python
 from rest_api.API import API
 
@@ -31,9 +31,9 @@ Type detail: /api/<version_api>/<name_api>/<id>
 ```
 
 * **version_api:** Name or version of your API, this is the parameter of `RegisterAPI`.
-* **name_api:** Name of the API, retrieve automatically in function of the name of your class (here "*ProjectAPI*", so this is "*project*").
+* **name_api:** Name of the API, retrieved automatically in function of the name of your class (here "*ProjectAPI*", so this is "*project*").
 
-After, you must create one method by route and method request, in this format:
+After, you must create one method by route and by method request, in this format:
 ```
 method_<method>_<type>
 ```
@@ -42,7 +42,6 @@ method_<method>_<type>
 * **type:** Type seen previously (*list* or *detail*). For the type *detail*, the *id*  is send in parameter (called *_id*).
 
 For example:
-
 ```python
 from rest_api.API import API
 
@@ -70,9 +69,9 @@ class ProjectAPI(API):
 
 ## Add custom route
 
-Sometimes, we need to add a custom route. For this, you must override the method `prepend_urls` (don't forget to call the parent method).
+Sometimes, you will want to add a custom route. For this, you must override the method `prepend_urls` (don't forget to call the parent method).
 
-For example, if you want manage the contributors of projects, we could done:
+For example, if you want manage the contributors of projects, you could done:
 ```python
 from rest_api.API import API
 from django.conf.urls import url
@@ -102,4 +101,4 @@ class ProjectAPI(API):
         # ...
 ```
 
-The parameter of the method `dispatch_api` is the type seen previously (which are *list* and *detail* by default). You can also easily add new variable in the url, with a regex, and a name for this (in example, *_id2*). This variable is so send to the corresponding methods.
+The parameter of the method `dispatch_api` is the type what we seen previously (which are *list* and *detail* by default). You can also easily add a new variable in the url, with a regex, and a name for this (in example, *_id2*). This variable is so sent to the corresponding methods.
