@@ -1,6 +1,4 @@
-## Format response
-
-### Standard response
+## Standard response
 
 For simplify the formatting of the results, you can defined an object generic for your API class, which will be used for automatically formatting the results of your model. This object (called `format_object`) contains the list of fields that you want returned. You could specify the field of your model to used in a sub-object, with the key `field`. If this key not exist, the key of the sub-object is used like field. Example:
 ```python
@@ -97,7 +95,7 @@ self.format(item, _format=self.format_object_contributors)
 ```
 You could also find an example in [project.py](https://github.com/skies-io/django-rest-api/blob/master/example/example/api_v1/project.py#L87-101).
 
-### Sub-object
+## Sub-objects
 
 The sub-objects could be more complex. You can for example create really a sub-object in the result, in the key `object`:
 ```python
@@ -167,24 +165,3 @@ $> curl -X GET http://127.0.0.1:8000/api/1.0/project/2
     }
 }
 ```
-
-## Custom results
-
-### Pagination
-
-* pagination
-* page/limit
-* example
-
-### Order
-
-* Order results by field
-* Sort asc/desc
-* example
-
-### Filter
-
-* Field filter
-* List filters
-* Multiple filters
-* Example
