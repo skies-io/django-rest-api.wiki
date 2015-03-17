@@ -99,11 +99,74 @@ You could also find an example in [project.py](https://github.com/skies-io/djang
 
 ### Sub-object
 
-* sub-object
-* example
-* sub-object list
-* object_list_order
-* example
+The sub-objects could be more complex. You can for example create really a sub-object in the result, in the key `object`:
+```python
+format_object = {
+    "id": {},
+    "name": {},
+    "owner": {
+        "object": {
+            "id": {"field": "owner__id"},
+            "email": {"field": "owner__email"}
+        }
+    }
+}
+```
+```shell
+$> curl -X GET http://127.0.0.1:8000/api/1.0/project/1
+{
+    "id": 1,
+    "name": "Skies",
+    "owner": {
+        "id": 2,
+        "email": "aurelien.maigret@skies.io"
+    }
+}
+```
+
+Or it may happen that one of the fields is a `ManyToManyField`, so an array of sub-results. In this case, you don't have specify the field name in the key `field`, but in the key `object_list`:
+```python
+format_object = {
+    "id": {},
+    "name": {},
+    "owner": {
+        "object": {
+            "id": {"field": "owner__id"},
+            "email": {"field": "owner__email"}
+        }
+    },
+    "contributors": {
+        "list": False,
+        "object_list": "contributors",
+        "object_list_order": "id",
+        "object": {
+            "id": {"field": "id"},
+            "email": {"field": "email"}
+        }
+    }
+}
+```
+```shell
+$> curl -X GET http://127.0.0.1:8000/api/1.0/project/2
+{
+    "contributors": [
+        {
+            "email": "aurelien.maigret@skies.io",
+            "id": 2
+        },
+        {
+            "email": "henry@toto.fr",
+            "id": 3
+        }
+    ],
+    "id": 2,
+    "name": "ComeOn",
+    "owner": {
+        "email": "dewep.net@gmail.com",
+        "id": 1
+    }
+}
+```
 
 ## Custom results
 
