@@ -1,4 +1,4 @@
-# Auth Session class
+## Auth Session class
 
 You could specify a class in your settings which will be instanciated for each request :
 ```python
@@ -24,9 +24,9 @@ Class `AuthSession` of this example : [https://github.com/skies-io/django-rest-a
 
 The authentification class is optionnal. In this case, the variable `session` for parameters of your futurs methods will have the value `None`.
 
-# Auth Session decorators
+## Auth Session decorators
 
-## `must_be_connected`
+### `must_be_connected`
 
 This decorator used to verify that the user making the request is connected.
 It used the method `is_connected` of your Auth Session class.
@@ -40,7 +40,7 @@ class ProjectAPI(API):
         # ...
 ```
 
-## `must_be_in_rights`
+### `must_be_in_rights`
 
 This decorator used to verify that the user making the request is connected and is in at least one of the rights.
 It used the method `check_right` of your Auth Session class.
