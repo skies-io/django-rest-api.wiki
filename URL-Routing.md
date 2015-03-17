@@ -56,11 +56,11 @@ class ProjectAPI(API):
         # ...
 
     # POST /api/1.0/project
-    def method_post_list(self, session, request, data, **kwargs):
+    def method_post_list(self, session, request, **kwargs):
         # ...
 
     # PUT /api/1.0/project/<id>
-    def method_put_detail(self, session, request, _id, data, **kwargs):
+    def method_put_detail(self, session, request, _id, **kwargs):
         # ...
 
     # DELETE /api/1.0/project/<id>
@@ -70,6 +70,36 @@ class ProjectAPI(API):
 
 ## Add custom route
 
-* prepend_url
-* _id2
-* example
+Sometimes, we need to add a custom route. For this, you must override the method `prepend_urls` (don't forget to call the parent method).
+
+For example, if you want manage the contributors of projects, we could done:
+```python
+from rest_api.API import API
+from django.conf.urls import url
+
+class ProjectAPI(API):
+
+    # ...
+
+    def prepend_urls(self):
+        urls = super().prepend_urls()
+        urls.append(url(r"^%s/(?P<_id>[0-9]+)/contributors(/?)$" % self.resource_name,
+                        self.dispatch_api("contributors_list")))
+        urls.append(url(r"^%s/(?P<_id>[0-9]+)/contributors/(?P<_id2>[0-9]+)(/?)$" % self.resource_name,
+                        self.dispatch_api("contributors_detail")))
+        return urls
+
+    # GET /api/1.0/project/<id>/contributors
+    def method_get_contributors_list(self, session, request, _id, **kwargs):
+        # ...
+
+    # POST /api/1.0/project/<id>/contributors
+    def method_post_contributors_list(self, session, request, _id, **kwargs):
+        # ...
+
+    # DELETE /api/1.0/project/<id>/contributors/<id>
+    def method_delete_contributors_detail(self, session, request, _id, _id2, **kwargs):
+        # ...
+```
+
+The parameter of the method `dispatch_api` is the type seen previously (which are *list* and *detail* by default). You can also easily add new variable in the url, with a regex, and a name for this (in example, *_id2*). This variable is so send to the corresponding methods.
