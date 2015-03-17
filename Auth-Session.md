@@ -1,4 +1,4 @@
-# Auth Session Class
+# Auth Session class
 
 You could specify a class in your settings which will be instanciated for each request :
 ```python
@@ -28,9 +28,28 @@ The authentification class is optionnal. In this case, the variable `session` fo
 
 ## `must_be_connected`
 
-This decorator permite to check if the user who do the request is logged in.
+This decorator used to verify that the user making the request is connected.
+It used the method `is_connected` of your Auth Session class.
 ```python
 from rest_api.API import API
 from rest_api.decorators import must_be_connected
+
+class ProjectAPI(API):
+    @must_be_connected
+    def method_get_list(self, session, request, **kwargs):
+        # ...
 ```
 
+## `must_be_in_rights`
+
+This decorator used to verify that the user making the request is connected and is in at least one of the rights.
+It used the method `check_right` of your Auth Session class.
+```python
+from rest_api.API import API
+from rest_api.decorators import must_be_in_rights
+
+class ProjectAPI(API):
+    @must_be_in_rights(["account-subscription", "owner"])
+    def method_get_list(self, session, request, **kwargs):
+        # ...
+```
