@@ -6,21 +6,21 @@
 pip install django-rest-api
 ```
 
-You must use Django in version 1.7 or higher.
+You must use Django 1.7 or higher.
 
 ### Documentation
 
-For start, you should read how create your different API route: [URL Routing](https://github.com/skies-io/django-rest-api/wiki/URL-Routing).
+To begin with, you should read how to create your different API routes: [URL Routing](https://github.com/skies-io/django-rest-api/wiki/URL-Routing).
 
-After, you will have need to return a response: [Responses format](https://github.com/skies-io/django-rest-api/wiki/Responses-format).
+Then, you need to learn how to return your responses using our format: [Responses format](https://github.com/skies-io/django-rest-api/wiki/Responses-format).
 
-Then, it will be usefull to know how it is advisable to return the results in JSON: [Format results server side](https://github.com/skies-io/django-rest-api/wiki/Format-results-server-side). You could also custom the format results in the client side: [Format results client side](https://github.com/skies-io/django-rest-api/wiki/Format-results-client-side).
+Finally, it could be useful to know why it is advisable to return the results in JSON: [Format results server side](https://github.com/skies-io/django-rest-api/wiki/Format-results-server-side). You could also custom the format results on the client side: [Format results client side](https://github.com/skies-io/django-rest-api/wiki/Format-results-client-side).
 
-Two others pages which could be helpfull:
+Two other helpful pages:
 
-* [Get Data](https://github.com/skies-io/django-rest-api/wiki/Get-Data): For retrieve data from the request.
-* [Auth Session](https://github.com/skies-io/django-rest-api/wiki/Auth-Session): For add a authentification system to your API.
+* [Get Data](https://github.com/skies-io/django-rest-api/wiki/Get-Data): For retrieving data from the request.
+* [Auth Session](https://github.com/skies-io/django-rest-api/wiki/Auth-Session): For adding an authentication system to your API.
 
 ### Example
 
-You can seen an example which use all functionnalities of the plugin [here](https://github.com/skies-io/django-rest-api/tree/master/example).
+You can see an example which use all functionalities of the plugin [here](https://github.com/skies-io/django-rest-api/tree/master/example).
