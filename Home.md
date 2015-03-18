@@ -18,8 +18,8 @@ Finally, it could be useful to know why it is advisable to return the results in
 
 Two other helpful pages:
 
-* [Get Data](https://github.com/skies-io/django-rest-api/wiki/Get-Data) : to retrieve data from the request.
-* [Auth Session](https://github.com/skies-io/django-rest-api/wiki/Auth-Session) : to add an authentication system to your API.
+* [Get Data](https://github.com/skies-io/django-rest-api/wiki/Get-Data): to retrieve data from the request.
+* [Auth Session](https://github.com/skies-io/django-rest-api/wiki/Auth-Session): to add an authentication system to your API.
 
 ### Example
 
