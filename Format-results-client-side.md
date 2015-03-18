@@ -1,6 +1,6 @@
 ## Pagination
 
-The results of type *list* can sometimes a lot of data. Therefore it is necessary to cut the data in multiple page.
+The results of type *list* can sometimes have a lot of data. Therefore it is necessary to cut the data in multiple page.
 
 You can specify 2 parameters for manage the pagination of a response:
 * **page:** the current page (default 1)
@@ -94,7 +94,7 @@ $> curl -X GET "http://127.0.0.1:8000/api/1.0/project?limit=3&order=id&sort=desc
 
 ## Filter
 
-At last, you could filter the results in function a field too. You must sent the field that who want filter by the parameter `field`, and filter this with at least one of the follow commands:
+At last, you could filter the results in function a field. You must sent the field that you want filter by the parameter `field`, and filter this with at least one of the follow commands:
 
 * **exact**
 * **iexact**
