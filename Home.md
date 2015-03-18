@@ -20,3 +20,7 @@ Two others pages which could be helpfull:
 
 * [Get Data](https://github.com/skies-io/django-rest-api/wiki/Get-Data): For retrieve data from the request.
 * [Auth Session](https://github.com/skies-io/django-rest-api/wiki/Auth-Session): For add a authentification system to your API.
+
+### Example
+
+You can seen an example which use all functionnalities of the plugin [here](https://github.com/skies-io/django-rest-api/tree/master/example).
