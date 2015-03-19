@@ -20,7 +20,7 @@ class AuthSession(BaseAuthREST):
         return ...
 ```
 
-Class `AuthSession` of this example : [https://github.com/skies-io/django-rest-api/blob/master/example/example/auth.py](auth.py).
+Class `AuthSession` of this example : [auth.py](https://github.com/skies-io/django-rest-api/blob/master/example/example/auth.py).
 
 The authentication class is optional. In this case, the variable `session`, parameter of your future methods will have the value `None`.
 
