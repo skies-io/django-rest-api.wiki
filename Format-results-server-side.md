@@ -83,7 +83,7 @@ $> curl -X GET http://127.0.0.1:8000/api/1.0/project/1
 }
 ```
 
-The type *list* is automatically set when you call the method `pagination` (LINK TO Pagination). If you don't called this method, you can force this type:
+The type *list* is automatically set when you call the method `pagination` (LINK TO Pagination). If you don't call this method, you can force his type:
 ```python
 self.is_list = True
 self.format(item)
@@ -122,7 +122,7 @@ $> curl -X GET http://127.0.0.1:8000/api/1.0/project/1
 }
 ```
 
-Or it may happen that one of the fields is a `ManyToManyField`, so an array of sub-results. In this case, you don't have specify the field name in the key `field`, but in the key `object_list`:
+Or it may happen that one of the fields is a `ManyToManyField` (an array of sub-results). In this case, you don't have to specify the field name in the key `field`, but in the key `object_list`:
 ```python
 format_object = {
     "id": {},
