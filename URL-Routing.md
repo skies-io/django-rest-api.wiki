@@ -8,7 +8,7 @@ class ProjectAPI(API):
     pass
 ```
 
-After this, you must register this API to use the routing of Django:
+After this, you must register this API in order to use the routing of Django:
 ```python
 # -*- coding: utf-8 -*-
 from django.conf.urls import patterns, url, include
