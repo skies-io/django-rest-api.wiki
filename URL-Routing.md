@@ -1,6 +1,6 @@
 ## Standard route
 
-For add a new API route, you must create a new class inheriting from `rest_api.API.API`:
+To add a new API route, you must create a new class inheriting from `rest_api.API.API`:
 ```python
 from rest_api.API import API
 
@@ -8,7 +8,7 @@ class ProjectAPI(API):
     pass
 ```
 
-After this, you must register this API for use the routing of Django:
+After this, you must register this API to use the routing of Django:
 ```python
 # -*- coding: utf-8 -*-
 from django.conf.urls import patterns, url, include
@@ -24,22 +24,22 @@ urlpatterns = patterns(
 )
 ```
 
-At this point, Django listen in:
+At this point, Django matches the following urls based on the above pattern:
 ```
 Type list: /api/<version_api>/<name_api>
 Type detail: /api/<version_api>/<name_api>/<id>
 ```
 
 * **version_api:** Name or version of your API, this is the parameter of `RegisterAPI`.
-* **name_api:** Name of the API, retrieved automatically in function of the name of your class (here "*ProjectAPI*", so this is "*project*").
+* **name_api:** Name of the API, retrieved automatically in the name of your class (here "*ProjectAPI*", so this is "*project*").
 
-After, you must create one method by route and by method request, in this format:
+Now, you must create one method for each route and for each HTTP method request, using this format:
 ```
 method_<method>_<type>
 ```
 
 * **method:** *get*, *post*, *delete*, and *put* are allowed.
-* **type:** Type seen previously (*list* or *detail*). For the type *detail*, the *id*  is send in parameter (called *_id*).
+* **type:** Type seen previously (*list* or *detail*). For the type *detail*, the *id*  is sent in parameter (called *_id*).
 
 For example:
 ```python
@@ -69,9 +69,9 @@ class ProjectAPI(API):
 
 ## Add custom route
 
-Sometimes, you will want to add a custom route. For this, you must override the method `prepend_urls` (don't forget to call the parent method).
+Sometimes, you will want to add a custom route. To achieve this, you must override the method `prepend_urls` (don't forget to call the parent method).
 
-For example, if you want manage the contributors of projects, you could done:
+For example, if you want manage the contributors of projects, you could do:
 ```python
 from rest_api.API import API
 from django.conf.urls import url
@@ -101,4 +101,4 @@ class ProjectAPI(API):
         # ...
 ```
 
-The parameter of the method `dispatch_api` is the type what we seen previously (which are *list* and *detail* by default). You can also easily add a new variable in the url, with a regex, and a name for this (in example, *_id2*). This variable is so sent to the corresponding methods.
+The parameter of the method `dispatch_api` is the type that we have seen previously (which are *list* and *detail* by default). You can also easily add a new variable in the url, with a regex, and a name for this (in example, *_id2*). This variable is also send to the corresponding methods.
