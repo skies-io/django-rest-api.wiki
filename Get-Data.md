@@ -1,6 +1,6 @@
 ## Decorator `get_data`
 
-This "decorator" used to retrieve automatically the data in the request, and send in the object `data` to the method. You can see an example in [project.py](https://github.com/skies-io/django-rest-api/blob/master/example/example/api_v1/project.py#L48-60):
+This "decorator" is used to retrieve the data automatically in the request, and send in the object `data` to the method. You can see an example in [project.py](https://github.com/skies-io/django-rest-api/blob/master/example/example/api_v1/project.py#L48-60):
 ```python
 from rest_api.API import API
 from rest_api.errors import ResponseError, ResponseNotFound
@@ -44,7 +44,7 @@ You can also add a default content :
 @get_data(["email", "password", "is_remember"], default={"is_remember": True})
 ```
 
-Data are retrieved by default in data POST request. You can choice to do this in data GET request :
+By default, data are retrieved in the data POST request. You can choice to do this in the data GET request instead:
 ```python
 @get_data(["input"], method="GET")
 ```
