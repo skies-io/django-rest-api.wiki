@@ -1,8 +1,8 @@
 ## Pagination
 
-The results of type *list* can sometimes have a lot of data. Therefore it is necessary to cut the data in multiple page.
+The results of type *list* can sometimes have a lot of data. Therefore it is necessary to split the data into multiple pages.
 
-You can specify 2 parameters for manage the pagination of a response:
+You can specify 2 parameters to manage the pagination of a response:
 * **page:** the current page (default 1)
 * **limit:** the limit of elements per page (default 25)
 
@@ -84,7 +84,7 @@ $> curl -X GET "http://127.0.0.1:8000/api/1.0/project?limit=3&page=2"
 You can also sort the results through a field:
 
 * **order:** The name of the field
-* **sort:** The orientation of the sort (*asc* or *desc*, default *asc*)
+* **sort:** The sort order (*asc* or *desc*, default *asc*)
 
 Example:
 ```shell
@@ -94,7 +94,7 @@ $> curl -X GET "http://127.0.0.1:8000/api/1.0/project?limit=3&order=id&sort=desc
 
 ## Filter
 
-At last, you could filter the results in function a field. You must sent the field that you want filter by the parameter `field`, and filter this with at least one of the follow commands:
+Finally, you could filter the results according to a field. To do so, specify the GET parameter 'filter' with the field of your choice and one of the following field lookups:
 
 * **exact**
 * **iexact**
@@ -112,7 +112,7 @@ At last, you could filter the results in function a field. You must sent the fie
 * **regex**
 * **iregex**
 
-You could try the comportement of each of them in the [Django documentation](https://django-chinese-docs-14.readthedocs.org/en/latest/ref/models/querysets.html#field-lookups).
+You could see the behavior of each of these filters in the [Django documentation](https://django-chinese-docs-14.readthedocs.org/en/latest/ref/models/querysets.html#field-lookups).
 
 ```shell
 $> curl -X GET "http://127.0.0.1:8000/api/1.0/project?filter=owner__id&gte=2&lt=4"
