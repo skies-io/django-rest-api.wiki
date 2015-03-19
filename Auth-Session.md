@@ -1,6 +1,6 @@
 ## Auth Session class
 
-You could specify a class in your settings which will be instanciated for each request :
+You could specify a class in your settings which will be instantiated for each request :
 ```python
 REST_AUTH_SESSION_ENGINE = "example.auth.AuthSession"
 ```
