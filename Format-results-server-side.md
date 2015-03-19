@@ -1,6 +1,6 @@
 ## Standard response
 
-For simplify the formatting of the results, you can defined an object generic for your API class, which will be used for automatically formatting the results of your model. This object (called `format_object`) contains the list of fields that you want returned. You could specify the field of your model to used in a sub-object, with the key `field`. If this key not exist, the key of the sub-object is used like field. Example:
+To make the formatting of your result easier, you can define a generic object for your API class. It will be used automatically to format the results of your model. This object (called `format_object`) contains the list of fields that you want to return. You could specify the model's field to use in a sub-object, with the key `field`. If the key do not exist, the key of the sub-object is used as a field instead. Example:
 ```python
 from rest_api.API import API
 from rest_api.errors import ResponseNotFound
@@ -30,7 +30,7 @@ $> curl -X GET http://127.0.0.1:8000/api/1.0/project/1
 }
 ```
 
-This method works also for the results of type *list*. Moreover, you can specify if you don't want a specific field in this type (with the parameter `list` to `False` in the sub-object). It will be so only seen in the type *detail*. Example:
+This method also works for the results of type *list*. Moreover, you can specify whether you don't want a specific field in this type (with the parameter `list` to `False` in the sub-object). It will be seen only with the type *detail*. Example:
 ```python
 from rest_api.API import API
 from rest_api.errors import ResponseNotFound
@@ -83,7 +83,7 @@ $> curl -X GET http://127.0.0.1:8000/api/1.0/project/1
 }
 ```
 
-The type *list* is automatically set when you called the method `pagination` (we will see after its use). If you don't called this method, you can force this type:
+The type *list* is automatically set when you call the method `pagination` (LINK TO Pagination). If you don't called this method, you can force this type:
 ```python
 self.is_list = True
 self.format(item)
