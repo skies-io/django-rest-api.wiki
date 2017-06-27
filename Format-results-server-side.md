@@ -26,7 +26,7 @@ $> curl -X GET http://127.0.0.1:8000/api/1.0/project/1
 {
     "id": 1,
     "name": "Skies",
-    "owner": "aurelien.maigret@skies.io"
+    "owner": "xxxxxxxxxxxxxxxxxxxxxxx@skies.io"
 }
 ```
 
@@ -79,7 +79,7 @@ $> curl -X GET http://127.0.0.1:8000/api/1.0/project/1
 {
     "id": 1,
     "name": "Skies",
-    "owner": "aurelien.maigret@skies.io"
+    "owner": "xxxxxxxxxxxxxxxxxxxxxxx@skies.io"
 }
 ```
 
@@ -117,7 +117,7 @@ $> curl -X GET http://127.0.0.1:8000/api/1.0/project/1
     "name": "Skies",
     "owner": {
         "id": 2,
-        "email": "aurelien.maigret@skies.io"
+        "email": "xxxxxxxxxxxxxxxxxxxxxxx@skies.io"
     }
 }
 ```
@@ -149,18 +149,18 @@ $> curl -X GET http://127.0.0.1:8000/api/1.0/project/2
 {
     "contributors": [
         {
-            "email": "aurelien.maigret@skies.io",
+            "email": "xxxxxxxxxxxxxxxxxxxxxxx@skies.io",
             "id": 2
         },
         {
-            "email": "henry@toto.fr",
+            "email": "xxxxxxxxxxxxxxxxxxxxxxx@toto.fr",
             "id": 3
         }
     ],
     "id": 2,
     "name": "ComeOn",
     "owner": {
-        "email": "dewep.net@gmail.com",
+        "email": "xxxxxxxxxxxxxxxxxxxxxxx@gmail.com",
         "id": 1
     }
 }
