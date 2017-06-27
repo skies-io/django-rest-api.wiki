@@ -26,7 +26,7 @@ $> curl -X GET http://127.0.0.1:8000/api/1.0/project?limit=3
             "id": 1,
             "name": "Skies",
             "owner": {
-                "email": "aurelien.maigret@skies.io",
+                "email": "xxxxxxxxxxxxxxxxxx@skies.io",
                 "id": 2
             }
         },
@@ -34,7 +34,7 @@ $> curl -X GET http://127.0.0.1:8000/api/1.0/project?limit=3
             "id": 2,
             "name": "ComeOn",
             "owner": {
-                "email": "dewep.net@gmail.com",
+                "email": "xxxxxxxxxxxxxxxxxx@gmail.com",
                 "id": 1
             }
         },
@@ -42,7 +42,7 @@ $> curl -X GET http://127.0.0.1:8000/api/1.0/project?limit=3
             "id": 3,
             "name": "IE-Android",
             "owner": {
-                "email": "henry@toto.fr",
+                "email": "xxxxxxxxxxxxxxxxxx@toto.fr",
                 "id": 3
             }
         }
@@ -70,7 +70,7 @@ $> curl -X GET "http://127.0.0.1:8000/api/1.0/project?limit=3&page=2"
             "id": 4,
             "name": "ProjectEIP",
             "owner": {
-                "email": "pierre@toto.fr",
+                "email": "xxxxxxxxxxxxxxxxxx@toto.fr",
                 "id": 4
             }
         }
@@ -134,7 +134,7 @@ $> curl -X GET "http://127.0.0.1:8000/api/1.0/project?filter=owner__id&gte=2&lt=
             "id": 1,
             "name": "Skies",
             "owner": {
-                "email": "aurelien.maigret@skies.io",
+                "email": "xxxxxxxxxxxxxxxxxx@skies.io",
                 "id": 2
             }
         },
@@ -142,7 +142,7 @@ $> curl -X GET "http://127.0.0.1:8000/api/1.0/project?filter=owner__id&gte=2&lt=
             "id": 3,
             "name": "IE-Android",
             "owner": {
-                "email": "henry@toto.fr",
+                "email": "xxxxxxxxxxxxxxxxxx@toto.fr",
                 "id": 3
             }
         }
